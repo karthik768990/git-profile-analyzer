@@ -1,0 +1,233 @@
+{
+  "info": {
+    "_postman_id": "8b9b47c3-33cd-4af0-abd2-0870abdd4f24",
+    "name": "GitHub Profile Analyzer API",
+    "description": "Collection of all API endpoints for the GitHub Profile Analyzer service, structured for complete testing and validation.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Analyze Profile",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/profiles/analyze/:username",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "profiles",
+            "analyze",
+            ":username"
+          ],
+          "variable": [
+            {
+              "key": "username",
+              "value": "octocat",
+              "description": "The GitHub username to analyze"
+            }
+          ]
+        },
+        "description": "Accepts a GitHub username, fetches live stats and repo details via GitHub REST API, calculates detailed profile insights, saves the record in MySQL, and returns the result."
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Profiles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/profiles?page=1&limit=10&sortBy=updated_at&order=DESC",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "profiles"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "10"
+            },
+            {
+              "key": "sortBy",
+              "value": "updated_at"
+            },
+            {
+              "key": "order",
+              "value": "DESC"
+            }
+          ]
+        },
+        "description": "Returns all stored/cached profile analysis insights, supporting custom page sorting and pagination options."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Single Profile",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/profiles/:username",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "profiles",
+            ":username"
+          ],
+          "variable": [
+            {
+              "key": "username",
+              "value": "octocat"
+            }
+          ]
+        },
+        "description": "Retrieves the complete computed analysis and metadata for a single stored user."
+      },
+      "response": []
+    },
+    {
+      "name": "Re-analyze Profile",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/profiles/reanalyze/:username",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "profiles",
+            "reanalyze",
+            ":username"
+          ],
+          "variable": [
+            {
+              "key": "username",
+              "value": "octocat"
+            }
+          ]
+        },
+        "description": "Bypasses external API caching and forces an immediate updates retrieval and re-analysis of a user's GitHub info."
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Profile",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/profiles/:username",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "profiles",
+            ":username"
+          ],
+          "variable": [
+            {
+              "key": "username",
+              "value": "octocat"
+            }
+          ]
+        },
+        "description": "Deletes the stored user profile and cascading insights from the local database."
+      },
+      "response": []
+    },
+    {
+      "name": "Search Profiles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/profiles/search?q=octo",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "profiles",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "octo"
+            }
+          ]
+        },
+        "description": "Performs a fuzzy search on database-cached users matching against username, name, or bio."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Overview Stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/stats",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "stats"
+          ]
+        },
+        "description": "Returns high-level statistics: total profile count, follower averages, repository averages, and most common primary programming languages across all cached records."
+      },
+      "response": []
+    },
+    {
+      "name": "Base Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/health",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "health"
+          ]
+        },
+        "description": "Simple health endpoint confirming server online status."
+      },
+      "response": []
+    }
+  ]
+}
